@@ -1,0 +1,200 @@
+name,dtype,value_float,value_str,value_bool,value_list,comment
+alpha_cal,float,0.0,,,,Inactive legacy calendar placeholder in gasper2022 calendar mode. Sweeps are refused. See complete-model PLAN.md.
+base_price_profile,list,,,,"45, 40, 38, 35, 35, 40, 55, 75, 70, 65, 60, 55, 50, 50, 55, 70, 90, 110, 120, 115, 95, 80, 70, 60",Hourly price profile hours 0-23
+beta_cal,float,1.0,,,,Inactive legacy calendar placeholder in gasper2022 calendar mode. Sweeps are refused. See complete-model PLAN.md.
+beta_cyc,float,1,,,,Inactive placeholder in gasper2022 mode; must equal one. The active source exponent is gasper_beta. Old sweeps of this coordinate are refused.
+beta_weather_cdd,float,0.5,,,,Price increase per cooling degree-day
+beta_weather_hdd,float,0.1,,,,Price increase per heating degree-day
+calibrated_temp_rise_rated,float,2,,,,"Measured BOL cell temperature rise (C) at RATED grid-side discharge power at BOL efficiency, which referenced to nameplate energy is C/5.79 and to the usable SOC window C/5.22 at 6100 kWh (C/6.70 and C/6.03 at 7055 kWh). RENAMED from calibrated_temp_rise_c4 2026-08-19 (ticket 55): the old name asserted a C/4 anchor, but C/4 of the usable window is the EOL DESIGN condition (the sizing rule), not this parameter's calibration condition. The K_T derivation (cell 6) anchors here. In campaign sweeps this is the co-set coordinate scaled with swept efficiency in proportion to the BOL loss fraction (ticket 57 ruling)."
+capacity_kwh,float,6100,,,,"Installed energy authorized by Steve 2026-09-29 (6.1 MWh). The sizing rule at the 80% service-retirement threshold gives 4 h * 1000 kW / ((0.95 - 0.05) * 0.8 * 0.9166666666666666) = 6060.6 kWh, committed at 6100. Available at the meter at retirement 4026.0 kWh against 4000. Same hardware in all arms."
+cdd_shift_threshold,float,4,,,,CDD threshold to classify as hot day
+cold_day_peak_shift,int,-1,,,,Hours to shift peak earlier on cold days
+container_attenuation,float,0.0833,,,,Fraction of outdoor swing that penetrates container
+container_baseline,float,25.0,,,,"Chosen container-air baseline, not a thermostat setting. Gräf et al. Section 3.1/Fig.3 reports inner-container temperature near 25 C; one installation, not industry norm."
+default_gradient_factor,float,1,,,,Default rack position for single runs
+dispatch_window_end,int,21,,,,Latest time of day for dispatch
+dispatch_window_start,int,0,,,,Earliest time of day for dispatch
+E_a_cal,float,0.0,,,,Inactive legacy calendar placeholder in gasper2022 calendar mode. Sweeps are refused. See complete-model PLAN.md.
+E_a_cyc,float,0,,,,Inactive in gasper2022 mode; must be zero. Gasper 2022 long-term branch has no explicit cycling temperature multiplier; no blanket validity claim from mean operating temperature is made.
+eta_discharge_bol,float,0.95,,,,Discharge efficiency at BOL. DECLARED 2026-07-25: reclassified inherited->chosen; assumed 0.95 with no measurement; the charge side is symmetric by declaration; sourcing is on the pre-submission list.
+eta_discharge_eol,float,0.9166666666666666,,,,"Efficiency at the new 80% retirement threshold, algebraically re-expressed to preserve the old linear efficiency-versus-SOH curve (0.95 at 1;0.90 at0.70). Chosen physical relationship, not measured."
+export_years,int,25,,,,Number of years to export for TwinBESS
+hourly_records_kept,int,1000,,,,"Number of batteries, taken in fleet order, whose full hourly record is written during the fleet run (Cell 10) to hourly_records/ beside this file and expanded by Cell 12 to the same columns as sage_scenario_for_twinbess.csv, one compressed CSV per battery. Added 2026-09-18 on Steve's ruling that a run keeps what the paper promises; before that only the last battery's hourly record survived. 0 writes none; the last battery's own export is unchanged either way. Campaign drivers set 0, since each battery's file is about 8 MB. Must be <= fleet_size."
+fleet_seed,int,43,,,,RNG seed for fleet heterogeneity
+fleet_size,int,1000,,,,Number of modules in the fleet
+gamma_spike,float,0.0025,,,,Spike probability per hour
+hdd_shift_threshold,float,4,,,,HDD threshold to classify as cold day
+hot_day_peak_shift,int,3,,,,Hours to shift peak later on hot days
+initial_soc,float,0.5,,,,Initial state of charge when battery is turned on
+calendar_fade_at_horizon,float,0.0,,,,Inactive legacy calendar placeholder in gasper2022 calendar mode. Sweeps are refused. See complete-model PLAN.md.
+calendar_anchor_horizon_years,float,1.0,,,,Inactive legacy calendar placeholder in gasper2022 calendar mode. Sweeps are refused. See complete-model PLAN.md.
+k_cyc,float,0,,,,Inactive in gasper2022 mode; must be zero. Legacy cycling coefficient only in explicit legacy_power comparisons. Supersedes the former Preger-endpoint choice.
+measurement_noise_seed,int,123,,,,RNG seed for sensor noise in exports
+morning_peak_hour,int,7,,,,Center hour of morning peak on cold days
+morning_peak_magnitude,float,0.3,,,,Height of morning peak as fraction of base price
+morning_peak_width,float,2,,,,Width of morning peak gaussian hours
+num_discharge_hours,float,4,,,,Number of hours in a single discharge
+P_dis,float,1000,,,,Nameplate discharging power kW
+pareto_shape,float,1.4,,,,Spike shape parameter
+phys_kelvin_offset,float,273.15,,,,0C in Kelvin
+phys_R_gas,float,8.314,,,,Universal gas constant J/mol*K
+phys_T_ref_kelvin,float,298.15,,,,Reference temp for Arrhenius 25C
+price_ceiling,float,5000,,,,Max allowed price ERCOT offer cap
+price_mean_monthly,list,,,,"21.5, 21.0, 21.5, 22.5, 24.0, 25.5, 26.5, 27.0, 26.5, 25.5, 24.0, 22.5",Target monthly mean prices Jan-Dec
+random_seed,int,43,,,,Master RNG seed for reproducibility
+seasonal_peak_day,float,200,,,,Day of year for peak seasonal temperature peak
+forecast_skill_fraction,float,0.1766,,,,"Forecast error width as a fraction of the local realized volatility width, static (legacy) price model. REPLACES sigma_forecast_price (flat 15 $/MWh, provenance 'assumed, no source') on Steve's ruling of 2026-08-19 that the code must not use unrealistic assumptions: the realized noise scaled with the price level while the forecast noise did not, so the forecast was easiest to beat in exactly the expensive hours where real forecast errors are largest. Value CHOSEN to be mean-preserving, not sourced: 0.1766 is 15 / 84.93, where 84.93 $/MWh is the mean realized noise width over all hours and months (mean of target_volatility_monthly x base_price_profile). Measured by simulation 2026-08-19: mean absolute forecast error 11.89 $/MWh against 11.97 under the old flat width, while the expensive-hour to cheap-hour error ratio moves from 1.01 to 2.66. So this change alters the SHAPE of forecast error and not its average size, which keeps the pre-fix runs usable as a comparison arm. Sweepable. 1.0 would be a forecaster with no skill at all; 0.0 perfect foresight."
+sigma_manufacturing_quality,float,0.02,,,,"Coefficient of variation of the per-asset degradation-rate multiplier. Sampled lognormal (Steve's ruling 2026-08-19): q = exp(s^2/2 + s*z), s = sqrt(ln(1+sigma^2)); rate constants divide by q, so the rate multiplier 1/q has mean exactly 1 and CV exactly this value at every spread. Replaced truncated normal N(1, sigma), whose mean rate inflated by Jensen and whose tail admitted extreme lemons at swept spreads."
+sigma_outdoor_forecast,float,1.5,,,,Day-ahead outdoor forecast error °C
+sigma_outdoor_noise,float,2,,,,Weather noise std dev °C
+sigma_soc_meas,float,0.02,,,,SOC error std dev
+sigma_soh_meas,float,0.01,,,,SoH estimation error
+sigma_temp_forecast,float,0.5,,,,Day-ahead temperature forecast error C
+sigma_temp_meas,float,0.5,,,,Temp sensor noise C
+sigma_temp_noise,float,0.5,,,,"HVAC control imprecision inside the container: setpoint hunting, door openings and the like, applied to the container temperature the cells see, NOT weather and NOT sensor error (weather is sigma_outdoor_noise, the export-time sensor term is sigma_temp_meas)"
+simulation_start_date,str,,1/1/2025 0:00,,,Simulation start timestamp
+simulation_years,int,25,,,,Duration of the simulation in years
+SoC_max_BOL,float,0.95,,,,Maximum allowed SOC at BOL
+SoC_max_EOL,float,0.95,,,,Maximum allowed SOC at EOL
+SoC_min_BOL,float,0.05,,,,Minimum allowed SOC at BOL
+SoC_min_EOL,float,0.05,,,,Minimum allowed SOC at EOL
+SoC_ref,float,0.5,,,,Inactive legacy calendar placeholder in gasper2022 calendar mode. Sweeps are refused. See complete-model PLAN.md.
+SoH_EOL,float,0.8,,,,Chosen service-retirement threshold; not a safety/failure boundary. Also the planning-reference physical-state floor.
+spike_base_magnitude,float,100,,,,Base multiplier for Pareto spike magnitudes $/MWh
+spike_cdd_multiplier,float,1.5,,,,Spike probability multiplier on hot days
+spike_hdd_multiplier,float,1.2,,,,Spike probability multiplier on cold days
+spike_temp_threshold,float,4,,,,Degree-day threshold to trigger spike multiplier
+spike_cdd_efold_k,float,0.2878,,,,Spike probability e-folding per cooling degree-hour (ruled 2026-08-25)
+spike_hour_amplitude,float,33,,,,Peak-hour spike weight amplitude above the flat baseline (ruled 2026-08-25)
+spike_hour_centre,float,18.0,,,,Hour of day at the centre of the spike-probability Gaussian (ruled 2026-08-25)
+spike_hour_width,float,2.75,,,,Width in hours of the spike-probability Gaussian (ruled 2026-08-25)
+T_BPT,float,18.333,,,,Balance point where HDDs and CDDs are zero C
+T_cell_max,float,55,,,,Maximum safe operating temperature C
+t_formation_hours,float,0.0,,,,Inactive legacy calendar placeholder in gasper2022 calendar mode. Sweeps are refused. See complete-model PLAN.md.
+T_outdoor_amp_diurnal,float,6,,,,Daily swing ±°C (afternoon vs night)
+T_outdoor_amp_seasonal,float,12,,,,Seasonal swing ±°C (summer vs winter)
+T_outdoor_mean,float,22,,,,Annual mean outdoor temperature °C
+T_phase_shift_hours,float,14,,,,Peak temperature hour (2PM)
+target_volatility_monthly,list,,,,"0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30, 0.30",Target coefficient of variation by month
+unscheduled_outage_hourly_prob,float,0.0001,,,,Hourly probability of unscheduled outage
+vertical_temp_gradient_C,float,5,,,,Temperature gradient bottom to top of rack C
+viz_spike_threshold_multiplier,float,10,,,,Multiplier for extreme price detection (VIZ-7)
+viz_lifespan_cap,float,40,,,,Maximum projected lifespan for sensitivity analysis (VIZ-8)
+viz_cohort_high_percentile,float,75,,,,Percentile threshold for high quality cohort (VIZ-4)
+viz_cohort_low_percentile,float,25,,,,Percentile threshold for low quality cohort (VIZ-4)
+viz_position_threshold_high,float,0.75,,,,Vertical position threshold for top rack cohort (VIZ-4)
+viz_position_threshold_low,float,0.25,,,,Vertical position threshold for bottom rack cohort (VIZ-4)
+viz_loglog_exclude_years,float,0.5,,,,Years to exclude from log-log regression early transient (VIZ-1)
+viz_sqrt_exclude_years,float,0.1,,,,Years to exclude from sqrt(t) fits (VIZ-1)
+viz_hill_k_min,int,20,,,,Hill estimator minimum k (VIZ-7)
+viz_hill_k_max,int,500,,,,Hill estimator maximum k (VIZ-7)
+viz_hill_k_step,int,10,,,,Hill estimator k step size (VIZ-7)
+viz_efficiency_clip_min,float,0.8,,,,Minimum efficiency for clipping (VIZ-3)
+viz_efficiency_clip_max,float,0.99,,,,Maximum efficiency for clipping (VIZ-3)
+viz_revenue_display_start_year,int,12,,,,Start year for revenue divergence plot (VIZ-3b)
+eta_charge_bol,float,0.95,,,,assumed symmetric with discharge; no charge-side measurement; source before submission
+eta_charge_eol,float,0.9166666666666666,,,,"Symmetric chosen charge efficiency at80% retirement; re-expressed to preserve the original efficiency-versus-SOH curve, not a new physical assumption."
+P_ch,float,1000,,,,assumed symmetric with P_dis
+price_model,str,,legacy,,,"Price model selector (ticket 26, 2026-07-29): legacy = SAGE 1.0 static-peak model (bit-for-bit preserved baseline; every verified baseline ran legacy); basis = SAGE 2.0 nonstationary basis-function model with secular evolution and a lagged-belief forecast."
+price_baseline_monthly,list,,,,"30, 28, 25, 30, 35, 40, 55, 65, 45, 35, 30, 32","Monthly baseline price level Jan-Dec ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+mu_eve_0,float,17,,,,"Initial center hour of evening peak Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+delta_mu_eve_max,float,4,,,,"Maximum later drift of evening peak hour Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+k_mu_eve,float,0.15,,,,"Rate constant for evening-peak drift Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+sigma_eve,float,2,,,,"Width of evening peak (hours) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+A_eve,float,40,,,,"Baseline amplitude of evening peak ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+sigma_eve_hot_boost,float,1,,,,"Additional evening-peak width on hot days (hours) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+hot_day_eve_amp_boost,float,15,,,,"Additional evening-peak amplitude on hot days ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+hot_day_threshold,float,32,,,,"Temperature threshold for hot-day effects (C) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+A_morn,float,25,,,,"Amplitude of winter morning peak ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+mu_morn,float,7,,,,"Center hour of winter morning peak Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+sigma_morn,float,1.5,,,,"Width of winter morning peak (hours) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+winter_gate_center_doy,float,15,,,,"Day-of-year center for winter gate Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+winter_gate_width_doy,float,75,,,,"Width of winter gate (days) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+cold_activation_threshold,float,5,,,,"Temperature threshold for cold activation (C) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+cold_activation_width,float,3,,,,"Sigmoid width for cold activation (C) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+mu_solar,float,13,,,,"Center hour of midday solar suppression Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+sigma_solar,float,2.5,,,,"Width of midday solar suppression (hours) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+A_solar_0,float,5,,,,"Initial amplitude of midday solar suppression ($/MWh magnitude) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+delta_A_solar_max,float,30,,,,"Maximum growth in midday solar suppression amplitude Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+k_solar,float,0.12,,,,"Rate constant for solar-suppression growth Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+mu_shoulder,float,21.5,,,,"Center hour of late-evening shoulder Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+sigma_shoulder,float,1,,,,"Width of late-evening shoulder (hours) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+A_shoulder_0,float,2,,,,"Initial amplitude of late-evening shoulder ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+delta_A_shoulder_max,float,20,,,,"Maximum growth in late-evening shoulder amplitude Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+k_shoulder,float,0.1,,,,"Rate constant for shoulder growth Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+sigma_vol_0,float,25,,,,"Initial additive volatility sigma ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+sigma_vol_floor,float,8,,,,"Asymptotic floor for volatility sigma ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+k_vol,float,0.08,,,,"Rate constant for volatility decay Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+p_scarcity_0,float,0.015,,,,"Initial hourly probability of scarcity spike Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+p_scarcity_floor,float,0.003,,,,"Asymptotic floor for scarcity probability Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+k_scarcity,float,0.1,,,,"Rate constant for scarcity-probability decay Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+scarcity_pareto_shape,float,1.4,,,,"Pareto shape parameter for scarcity spike magnitudes Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+scarcity_base_mag,float,80,,,,"Base magnitude for scarcity spikes ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_secular_lag_years,float,1,,,,"Lag in secular forecast model (years) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_bias_summer,float,2,,,,"Additive forecast bias in summer ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_bias_winter,float,-1.5,,,,"Additive forecast bias in winter ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_bias_shoulder,float,0,,,,"Additive forecast bias in shoulder season ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_sigma_base,float,8,,,,"Base forecast noise sigma ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_sigma_hot_mult,float,1.8,,,,"Forecast sigma multiplier on hot days Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_sigma_cold_mult,float,1.5,,,,"Forecast sigma multiplier on cold days Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_sigma_spike_mult,float,2.5,,,,"Forecast sigma multiplier in elevated spike-risk conditions Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+forecast_spike_risk_threshold_frac,float,0.5,,,,"Fraction of p_scarcity_0 used as spike-risk threshold Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+price_floor,float,-50,,,,"Lower clipping bound for realized and forecast prices ($/MWh) Ported 2026-07-29 from SAGE 2.0's parameter file (ticket 26); scenario-shaping choice, active only when price_model=basis."
+price_floor_static,float,0,,,,Lower clipping bound for realized and forecast prices in the static (legacy) price model ($/MWh). Declared 2026-08-22 under Steve's ruling (ledger row price_floor_no_rerun_ruling_20260822): replaces a hardcoded literal 0 in the legacy clip so the value comes from this file; 0 preserves bitwise the behavior of every campaign completed before the edit. Active only when price_model=legacy.
+charge_scheduler,str,,degradation_aware,,,"Charge-scheduler selector (ticket 24, 2026-07-29; default changed 2026-09-05 on Steve's ruling, ticket 71): degradation_aware = minimizes forecast energy cost plus eq.-22-priced calendar dwell fade evaluated at the battery's expected aging clock (drifts with age by construction), and is the committed default from 2026-09-05; price = cheapest contiguous pre-window block on p_forecast, the default of every baseline verified before 2026-09-05, kept as the comparison rule."
+degradation_price_usd_per_unit_fade,float,2654783.9109476823,,,,Calibrated under option 2 (net revenue of the quality-one mean-rack reference over its simulated life divided by its capacity fade at the end of that life; the life ends at retirement (SoH <= SoH_EOL) or at the declared horizon if the reference is still in service (right-censored)); reached by bisection; reference right-censored False; measured relative residual 0.000226903909102 against tolerance 0.0003. Trace: C:\Dropbox\Steve\Projects\OpenBESS\Bidding\Codes\SAGE_production_6100kWh_total_loss_20260929\asus_run2\calibration\calibration.json
+ocv_soc_breakpoints,list,,,,"0.0, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0","SOC breakpoints for the LFP OCV interpolation. Ported 2026-08-02 verbatim from sage_params.Zhe.csv (2026-07-21 vintage) for the ticket 14 electrical export. Export channel only; never fed back into SOC/SOH/aging/dispatch. Origin of the curve itself is unrecorded in the Zhe file: provenance class inherited, reclassify before any manuscript use."
+ocv_voltage_breakpoints,list,,,,"2.50, 3.00, 3.20, 3.22, 3.25, 3.26, 3.27, 3.30, 3.32, 3.35, 3.40","Full-cell LFP open-circuit voltage at the SOC breakpoints (volts, cell scale). Ported 2026-08-02 from sage_params.Zhe.csv; same inherited-origin caveat as ocv_soc_breakpoints."
+terminal_hysteresis_v,float,0.025,,,,"Per-direction latched hysteresis h for the exported terminal voltage (volts, cell scale). Latched +h on the charge branch and -h on the discharge branch, held through rest, 0 before the first nonzero current. Set to one half of Gasper's measured branch-to-branch zero-rate gap of approximately 50 mV (correspondence, July 2026; ledger 2026-07-22). Ported 2026-08-02 from the Edit B construction in sage_2_0_zhe_hot.py. Export only."
+terminal_r_ohms,float,1.0e-7,,,,"Internal resistance for the exported terminal voltage IR term (ohms, cell scale): chosen, not measured. Over an 8.1-year POST-REPAIR export (flaw_audit_20260822/meas_lane/sage_scenario_for_twinbess.csv, 70914 hours, column Current_A_SAGE_Truth) the model's highest current is 3.63516e5 A and its median discharge current 3.06738e5 A, so with R = 1.0e-7 the IR term is 36.4 mV at most and 30.7 mV typically. The first version of this correction measured the same quantities from SAGE/sage_scenario_for_twinbess.csv, which check_export_vintage.py classifies as a PRE-REPAIR export written 2026-08-02; the values moved by four parts in a hundred thousand, because the maximum current is set by rated power over the OCV rather than by the price schedule. CORRECTED 2026-08-25: the previous text read '40 mV at the C/4 pack current of about 3.8e5 A', which named a current the model never reaches and asserted a C/4 anchor. Rated discharge is 1000 kW, C/6.0 of the usable window at BOL; C/4 of that window is the EOL design condition set by the sizing rule. Same defect ticket 55 corrected in calibrated_temp_rise_rated on 2026-08-19. Consistent with Gasper's measured resistance share of the charge-discharge gap. Ported 2026-08-02 from Edit B. Export only."
+lli_plateau_drop_v_at_eol,float,0.03333333333333332,,,,"Voltage deformation amplitude re-expressed at80% service retirement to preserve the original voltage-versus-SOH function (0.05 V endpoint at70%). Algebraic reparameterization of a chosen relationship, not a new measurement."
+ocv_aging_soc0,float,0.5,,,,"SOC above which the SOH-driven OCV deformation bites: w(soc) = clip((soc-soc0)/(1-soc0), 0, 1). Structural choice giving the loss-of-lithium signature (largest deformation at top of charge). Ported 2026-08-02 from Edit C Option 1. Export only."
+resistance_growth_frac_at_eol,float,0.1466666666666666,,,,"Resistance growth amplitude re-expressed at80% service retirement to preserve the original resistance-versus-SOH function (0.22 endpoint at70%). Algebraic reparameterization of a chosen relationship, not a new measurement."
+current_offset_frac,float,0.002,,,,"Per-asset fixed current-sensor DC offset magnitude as a fraction of full-scale current, drawn once per asset from a local RNG seeded fleet_seed + asset_id. Additive, so the measured current is nonzero at rest. Ported 2026-08-02 from Edit A. Export only."
+current_drift_step_frac,float,5e-6,,,,Per-asset current-sensor random-walk drift step per hour as a fraction of full-scale current; cumulative sum restarts at each asset boundary. Additive. Ported 2026-08-02 from Edit A. Export only.
+sigma_current_meas,float,0.01,,,,"Current sensor base fractional noise, multiplicative (percent of reading). Ported 2026-08-02 from the Zhe Z2 export block. Export only."
+sigma_voltage_meas,float,0.01,,,,"Voltage sensor base fractional noise, multiplicative (percent of reading). Ported 2026-08-02 from the Zhe Z2 export block. Export only."
+gasper_a0,float,-6.81260579372875e-06,,,,Gasper 2022 long-term model; BLAST-Lite b093495b47dc40dd96dba865d91f553619501e94. See CYCLING_LAW_RECOMMENDATION.md.
+gasper_a1,float,2.59615973160844e-05,,,,Gasper 2022 long-term model; BLAST-Lite b093495b47dc40dd96dba865d91f553619501e94. See CYCLING_LAW_RECOMMENDATION.md.
+gasper_a2,float,2.11559710307295e-06,,,,Gasper 2022 long-term model; BLAST-Lite b093495b47dc40dd96dba865d91f553619501e94. See CYCLING_LAW_RECOMMENDATION.md.
+gasper_beta,float,1.12847759334355,,,,Gasper 2022 long-term model; BLAST-Lite b093495b47dc40dd96dba865d91f553619501e94. See CYCLING_LAW_RECOMMENDATION.md.
+cycle_model,str,,gasper2022,,,"Gasper 2022 long-term plus gated break-in capacity loss, paired with the complete Gasper calendar law."
+cycle_loss_scale,float,1,,,,Dimensionless multiplier on both cycling component curves. 1 retains source fit; quality divides the curves.
+calendar_model,str,,gasper2022,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+calendar_loss_scale,float,1.0,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_breakin_efc_per_day,float,2.0,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_skew_center,float,0.5,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q2,float,0.000130510034211874,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q1_b0,float,0.98968715129359,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q1_b1,float,-2881067.56019324,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q1_b2,float,8742.06309157261,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q3_b0,float,0.000332850281062177,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q3_b1,float,734553185711.369,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q3_b2,float,-2.8216157562078e-06,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q3_b3,float,-3284991315.45121,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q3_b4,float,0.0012722759365729,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q8,float,0.00303553871631028,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q9,float,1.43752162947637,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q7_b0,float,0.582258029148225,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q7_soc_skew,float,0.0583128906965484,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q7_soc_width,float,0.208738181522897,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q7_dod_skew,float,-3.80744333129564,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q7_dod_width,float,1.1612626042821,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_q7_dod_growth,float,25.4130804598602,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_x0,float,0.0085,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_x1,float,0.78,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_offset,float,0.6379,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_exp_amp,float,0.5416,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_exp_rate,float,-305.5309,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh1_amp,float,-0.044,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh1_center,float,0.1958,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh1_width,float,0.1088,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh2_amp,float,-0.1978,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh2_center,float,1.0571,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh2_width,float,0.0854,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh3_amp,float,-0.6875,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh3_center,float,-0.0117,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh3_width,float,0.0529,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh4_amp,float,-0.0175,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh4_center,float,0.5692,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.
+gasper_anode_tanh4_width,float,0.0875,,,,Complete Gasper capacity model; provenance and assumptions in adjacent parameter_provenance.csv and ../PLAN.md.

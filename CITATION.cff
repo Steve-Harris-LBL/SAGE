@@ -1,0 +1,34 @@
+cff-version: 1.2.0
+message: "If you use SAGE, please cite the paper and the archived software version."
+title: "SAGE: Synthetic Aging for a Grid Environment"
+type: software
+license: BSD-3-Clause
+version: "1.0.0"
+date-released: "2026-09-29"
+authors:
+  - family-names: Harris
+    given-names: Stephen J.
+    affiliation: Lawrence Berkeley National Laboratory
+  - family-names: Esquivel
+    given-names: Paolo
+  - family-names: Gasper
+    given-names: Paul
+    affiliation: National Laboratory of the Rockies
+keywords:
+  - battery energy storage system
+  - synthetic data generation
+  - degradation modeling
+  - state of health
+  - grid-scale storage
+preferred-citation:
+  type: article
+  title: "SAGE: Synthetic Aging for a Grid Environment"
+  authors:
+    - family-names: Harris
+      given-names: Stephen J.
+    - family-names: Esquivel
+      given-names: Paolo
+    - family-names: Gasper
+      given-names: Paul
+  journal: "Batteries"
+  status: submitted

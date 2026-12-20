@@ -49,7 +49,7 @@ Its `sage_fleet_lifespans.csv` should match `example/expected_sage_fleet_lifespa
 
 **Recalibrating the degradation price.** `python run_sage.py --mode calibrate --out runs/calibration` repeats the fixed-point calibration. The paper's calibration used `production_scripts/calibrate_bracketed.py`, which continues by bisection if the fixed-point iteration cycles; its record is `calibration.json`.
 
-**Interactively, or with your own parameters.** Open `SAGE.ipynb` in Jupyter in this folder and run all cells. To run a different configuration, copy `sage_params.csv`, change it, and set the environment variable `SAGE_PARAMS_FILE` to the copy's path before starting Jupyter. The notebook always checks the provenance of the baseline file beside it and records the effective parameters of the variant in its output. Outputs are written beside the parameter file in use.
+**Interactively, or with your own parameters.** Open `SAGE.ipynb` in Jupyter in this folder and run all cells. To run a different configuration, copy `sage_params.csv`, change it, and set the shell variable `SAGE_PARAMS_FILE` to the copy's path before starting Jupyter. The notebook always checks the provenance of the baseline file beside it and records the effective parameters of the variant in its output. Outputs are written beside the parameter file in use.
 
 ## Outputs
 
@@ -59,7 +59,7 @@ Its `sage_fleet_lifespans.csv` should match `example/expected_sage_fleet_lifespa
 | `sage_scenario_for_twinbess.csv` | The hourly record of the last simulated module: realized and forecast prices and temperatures, true and measured state of charge, state of health, cell temperature, current and terminal voltage, power, revenue and the components of capacity loss. |
 | `sage_single_asset_trajectory.csv` | Monthly state of health, calendar and cycling loss and cumulative energy of module 0. |
 | `hourly_records/` | The complete hourly record of each of the first `hourly_records_kept` modules, one compressed CSV per module, in the same columns as `sage_scenario_for_twinbess.csv`. |
-| `sage_fleet_data.pkl` | Per-module summaries and monthly histories, the shared hourly environment and the model metadata, in one Python pickle. Load a pickle only from a source you trust. |
+| `sage_fleet_data.pkl` | Per-module summaries and monthly histories, the shared hourly prices and weather and the model metadata, in one Python pickle. Load a pickle only from a source you trust. |
 | `sage_params_snapshot.json`, `sage_output_schema.json` | The effective parameters, and the definitions of the model choices and output fields that identify the configuration. |
 | `shared_schedule_audit.csv` | The daily schedule decisions and the reference battery's state at each. |
 | `run_initialization.json`, `timing.json`, `completion.json` | Run records. A run is finished when `completion.json` exists. |
@@ -68,7 +68,7 @@ The outputs of the paper's runs are archived at Zenodo (see below).
 
 ## Data
 
-The simulated fleets reported in the paper (degradation-aware and price-only four-hour fleets and the two-hour fleet, 1,000 modules each), with the calibration record and the scoring outputs, are archived at Zenodo: DOI 10.5281/zenodo.25431476 (https://doi.org/10.5281/zenodo.25431476). The archive holds each fleet's per-module summaries, monthly histories, shared hourly environment and run records. The complete hourly records of all 1,000 modules come to 18 to 27 GB per fleet, about 64 GB in all; every run is seeded, so the commands above regenerate them.
+The simulated fleets reported in the paper (degradation-aware and price-only four-hour fleets and the two-hour fleet, 1,000 modules each), with the calibration record and the scoring outputs, are archived at Zenodo: DOI 10.5281/zenodo.25431476 (https://doi.org/10.5281/zenodo.25431476). The archive holds each fleet's per-module summaries, monthly histories, shared hourly prices and weather and run records. The complete hourly records of all 1,000 modules come to 18 to 27 GB per fleet, about 64 GB in all; every run is seeded, so the commands above regenerate them.
 
 ## Citing
 

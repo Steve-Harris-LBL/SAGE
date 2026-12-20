@@ -68,7 +68,7 @@ The outputs of the paper's runs are archived at Zenodo (see below).
 
 ## Data
 
-The simulated fleets reported in the paper (degradation-aware and price-only four-hour fleets and the two-hour fleet, 1,000 modules each), with the calibration record and the scoring outputs, are archived at Zenodo: DOI [to be assigned]. The archive holds each fleet's per-module summaries, monthly histories, shared hourly environment and run records. The complete hourly records of all 1,000 modules come to 18 to 27 GB per fleet, about 64 GB in all; every run is seeded, so the commands above regenerate them.
+The simulated fleets reported in the paper (degradation-aware and price-only four-hour fleets and the two-hour fleet, 1,000 modules each), with the calibration record and the scoring outputs, are archived at Zenodo: DOI 10.5281/zenodo.25431476 (https://doi.org/10.5281/zenodo.25431476). The archive holds each fleet's per-module summaries, monthly histories, shared hourly environment and run records. The complete hourly records of all 1,000 modules come to 18 to 27 GB per fleet, about 64 GB in all; every run is seeded, so the commands above regenerate them.
 
 ## Citing
 
